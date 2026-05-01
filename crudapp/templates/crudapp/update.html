@@ -1,0 +1,145 @@
+{% extends 'crudapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* Center layout */
+.update-wrapper {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    overflow: hidden;
+    animation: slideUp 0.6s ease;
+}
+
+/* Header */
+.card-header {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 8px rgba(79,172,254,0.4);
+}
+
+/* Labels */
+label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+/* Button */
+.btn-primary {
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+    background: #4facfe;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #3a8be0;
+    transform: translateY(-2px);
+}
+
+/* Image */
+.preview-img {
+    display: block;
+    margin: 10px auto;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    transition: 0.3s;
+}
+
+.preview-img:hover {
+    transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes slideUp {
+    from {opacity:0; transform: translateY(30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+
+<div class="container update-wrapper">
+
+    <div class="col-lg-5">
+
+        <div class="card">
+
+            <div class="card-header">
+                ✏️ Update Customer
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="post" action="../update/" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label>Name</label>
+                        <input type="text" class="form-control" name="name" value="{{customer.name}}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" value="{{customer.email}}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Contact</label>
+                        <input type="number" class="form-control" name="contact" value="{{customer.contact}}">
+                    </div>
+
+                    <!-- Image Preview -->
+                    <img src="{{customer.image.url}}" width="120" height="120" class="preview-img">
+
+                    <div class="mb-3">
+                        <label>Change Photo</label>
+                        <input type="file" class="form-control" name="image">
+                    </div>
+
+                    <input type="hidden" name="userid" value="{{user.id}}">
+                    <input type="hidden" name="customerid" value="{{customer.id}}">
+
+                    <button type="submit" class="btn btn-primary mt-2">
+                        Update Details
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
